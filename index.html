@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AD CARRARO | Pièces de Rechange Carraro - Axles & Transmissions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Cairo:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --brand-red: #c8102e;
+            --brand-red-dark: #9e0b22;
+            --brand-black: #111111;
+            --brand-gray: #333333;
+
+            --bg-white: #ffffff;
+            --surface-soft: #f8f9fa;
+            --text-main: #111111;
+            --text-muted: #555555;
+            --border-light: #e5e7eb;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-white);
+            background-image:
+                radial-gradient(circle at 12% 15%, rgba(200, 16, 46, 0.06), transparent 32%),
+                radial-gradient(circle at 88% 85%, rgba(17, 17, 17, 0.05), transparent 35%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .card-container {
+            width: 100%;
+            max-width: 445px;
+            background: var(--bg-white);
+            border-radius: 24px;
+            border: 1px solid var(--border-light);
+            box-shadow: 0 20px 45px rgba(17, 17, 17, 0.09);
+            overflow: hidden;
+            animation: cardEnter 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        @keyframes cardEnter {
+            from {
+                opacity: 0;
+                transform: translateY(18px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .top-bar {
+            height: 7px;
+            background: linear-gradient(90deg, var(--brand-black), var(--brand-red), var(--brand-black));
+        }
+
+        .header-section {
+            padding: 30px 24px 20px;
+            text-align: center;
+            background: var(--bg-white);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        /* الدائرة والأنيميشن للشعار */
+        .logo-ring-wrapper {
+            position: relative;
+            width: 112px;
+            height: 112px;
+            margin: 0 auto 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-ring-wrapper::before {
+            content: "";
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            background: conic-gradient(
+                var(--brand-red) 0deg 120deg,
+                var(--brand-black) 120deg 240deg,
+                var(--brand-red) 240deg 360deg
+            );
+            animation: spinRing 7s linear infinite;
+            opacity: 0.9;
+        }
+
+        .logo-ring-wrapper::after {
+            content: "";
+            position: absolute;
+            inset: -8px;
+            border-radius: 50%;
+            border: 2px solid rgba(200, 16, 46, 0.25);
+            animation: pulseHalo 2.6s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes spinRing {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes pulseHalo {
+            0%, 100% {
+                transform: scale(0.98);
+                opacity: 0.45;
+            }
+            50% {
+                transform: scale(1.06);
+                opacity: 0.95;
+            }
+        }
+
+        .logo-circle {
+            position: relative;
+            z-index: 2;
+            width: 104px;
+            height: 104px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 3px solid #ffffff;
+            box-shadow: 0 10px 24px rgba(17, 17, 17, 0.14);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            animation: logoFloat 3.6s ease-in-out infinite;
+            transition: transform 0.3s ease;
+        }
+
+        .logo-circle:hover {
+            transform: scale(1.05);
+        }
+
+        @keyframes logoFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-4px); }
+        }
+
+        .logo-circle img {
+            width: 88%;
+            height: 88%;
+            object-fit: contain;
+        }
+
+        .logo-fallback {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            background: var(--brand-black);
+            color: #ffffff;
+            font-weight: 900;
+            font-size: 1.4rem;
+        }
+
+        .logo-fallback span span {
+            color: var(--brand-red);
+        }
+
+        h1 {
+            font-size: 1.75rem;
+            font-weight: 900;
+            color: var(--brand-black);
+            letter-spacing: 0.8px;
+            margin-bottom: 6px;
+        }
+
+        h1 span {
+            color: var(--brand-red);
+            font-size: 0.9rem;
+            vertical-align: super;
+        }
+
+        .red-line {
+            width: 70px;
+            height: 3px;
+            background: var(--brand-red);
+            margin: 8px auto 10px;
+            border-radius: 2px;
+        }
+
+        .subtitle {
+            color: var(--brand-black);
+            font-weight: 800;
+            font-size: 0.84rem;
+            text-transform: uppercase;
+            line-height: 1.45;
+        }
+
+        .sub-meta {
+            color: var(--text-muted);
+            font-weight: 700;
+            font-size: 0.78rem;
+            margin-top: 4px;
+            text-transform: uppercase;
+        }
+
+        .tags-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 12px;
+        }
+
+        .tag-pill {
+            padding: 4px 10px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            background: rgba(200, 16, 46, 0.08);
+            color: var(--brand-red);
+            border: 1px solid rgba(200, 16, 46, 0.25);
+        }
+
+        /* Hook بالفرنسية */
+        .hook-box {
+            margin: 18px 24px 10px;
+            padding: 15px;
+            background: var(--surface-soft);
+            border-left: 4px solid var(--brand-red);
+            border-top: 1px solid var(--border-light);
+            border-right: 1px solid var(--border-light);
+            border-bottom: 1px solid var(--border-light);
+            border-radius: 12px;
+        }
+
+        .hook-title {
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: var(--brand-black);
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .hook-title i {
+            color: var(--brand-red);
+        }
+
+        .hook-text {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* أزرار الحفظ بألوان الشعار */
+        .action-buttons {
+            padding: 12px 24px 8px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 13px 10px;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            transition: all 0.22s ease;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--brand-red);
+            color: #ffffff;
+            border: 2px solid var(--brand-red);
+            box-shadow: 0 6px 16px rgba(200, 16, 46, 0.2);
+        }
+
+        .btn-primary:hover {
+            background: var(--brand-red-dark);
+            border-color: var(--brand-red-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--brand-black);
+            color: #ffffff;
+            border: 2px solid var(--brand-black);
+            box-shadow: 0 6px 16px rgba(17, 17, 17, 0.16);
+        }
+
+        .btn-secondary:hover {
+            background: #262626;
+            border-color: #262626;
+            transform: translateY(-2px);
+        }
+
+        /* الروابط والهواتف */
+        .links-section {
+            padding: 8px 24px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .section-label {
+            font-size: 0.73rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--text-muted);
+            font-weight: 800;
+            margin-top: 8px;
+        }
+
+        .phone-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 14px;
+            background: var(--surface-soft);
+            border: 1px solid var(--border-light);
+            border-radius: 16px;
+            transition: all 0.22s ease;
+        }
+
+        .phone-card:hover {
+            background: #ffffff;
+            border-color: var(--brand-red);
+            box-shadow: 0 6px 16px rgba(200, 16, 46, 0.08);
+        }
+
+        .phone-main {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--text-main);
+            flex-grow: 1;
+        }
+
+        .phone-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .call-pill {
+            background: var(--brand-black);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.73rem;
+            font-weight: 700;
+            padding: 7px 10px;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: all 0.2s ease;
+        }
+
+        .call-pill:hover {
+            background: var(--brand-red);
+        }
+
+        .wa-pill {
+            background: #16a34a;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.85rem;
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .wa-pill:hover {
+            background: #15803d;
+        }
+
+        .copy-btn {
+            background: #ffffff;
+            color: var(--brand-black);
+            border: 1px solid var(--border-light);
+            border-radius: 10px;
+            width: 32px;
+            height: 32px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.2s ease;
+        }
+
+        .copy-btn:hover {
+            border-color: var(--brand-red);
+            color: var(--brand-red);
+        }
+
+        .link-item {
+            display: flex;
+            align-items: center;
+            padding: 13px 15px;
+            background: var(--surface-soft);
+            border: 1px solid var(--border-light);
+            border-radius: 16px;
+            text-decoration: none;
+            color: var(--text-main);
+            transition: all 0.22s ease;
+        }
+
+        .link-item:hover {
+            background: #ffffff;
+            border-color: var(--brand-red);
+            box-shadow: 0 8px 20px rgba(200, 16, 46, 0.08);
+            transform: translateX(3px);
+        }
+
+        .link-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            margin-right: 12px;
+            flex-shrink: 0;
+            background: var(--brand-black);
+            color: #ffffff;
+            border-bottom: 2px solid var(--brand-red);
+        }
+
+        .link-info {
+            flex-grow: 1;
+            min-width: 0;
+        }
+
+        .link-title {
+            font-weight: 700;
+            font-size: 0.88rem;
+            color: var(--brand-black);
+            display: block;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .link-desc {
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            display: block;
+        }
+
+        .link-arrow {
+            color: var(--brand-red);
+            font-size: 0.85rem;
+            margin-left: 8px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 16px;
+            background: var(--brand-black);
+            font-size: 0.75rem;
+            color: #e5e7eb;
+        }
+
+        .footer span {
+            color: var(--brand-red);
+            font-weight: 700;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--brand-black);
+            color: #ffffff;
+            border-bottom: 3px solid var(--brand-red);
+            padding: 12px 22px;
+            border-radius: 50px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            box-shadow: 0 10px 25px rgba(17, 17, 17, 0.25);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            white-space: nowrap;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .card-container,
+            .logo-ring-wrapper::before,
+            .logo-ring-wrapper::after,
+            .logo-circle {
+                animation: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card-container">
+    <div class="top-bar"></div>
+
+    <div class="header-section">
+        <div class="logo-ring-wrapper">
+            <div class="logo-circle">
+                <img
+                    src="CARRARO_AD_logo_transparent_HD.png"
+                    alt="AD CARRARO Logo"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                >
+                <div class="logo-fallback">
+                    <span>A<span>D</span></span>
+                </div>
+            </div>
+        </div>
+        <h1>AD CARRARO<span>®</span></h1>
+        <div class="red-line"></div>
+        <p class="subtitle">Pièces de Rechange Carraro</p>
+        <p class="sub-meta">Axles & Transmissions pour Machines de TP</p>
+
+        <div class="tags-row">
+            <span class="tag-pill">Axles (Essieux)</span>
+            <span class="tag-pill">Transmissions (Boîtes)</span>
+            <span class="tag-pill">Pièces d'Origine Carraro</span>
+        </div>
+    </div>
+
+    <div class="hook-box">
+        <div class="hook-title">
+            <i class="fa-solid fa-bolt"></i>
+            Ne laissez jamais une panne stopper vos chantiers !
+        </div>
+        <p class="hook-text">
+            Spécialiste des essieux (<strong>Axles</strong>), boîtes et transmissions (<strong>Boîtes</strong>) et <strong>pièces d'origine CARRARO</strong> pour machines de Travaux Publics. Disponibilité rapide et conseil direct.
+        </p>
+    </div>
+
+    <div class="action-buttons">
+        <button class="btn btn-primary" onclick="downloadVCard()">
+            <i class="fa-solid fa-user-plus"></i>
+            Enregistrer Contact
+        </button>
+        <button class="btn btn-secondary" onclick="savePage()">
+            <i class="fa-solid fa-bookmark"></i>
+            Sauvegarder Page
+        </button>
+    </div>
+
+    <div class="links-section">
+        <div class="section-label">Téléphones & WhatsApp</div>
+
+        <div class="phone-card">
+            <a href="tel:0774253759" class="phone-main">
+                <div class="link-icon">
+                    <i class="fa-solid fa-phone"></i>
+                </div>
+                <div class="link-info">
+                    <span class="link-title">0774253759</span>
+                    <span class="link-desc">Appel & WhatsApp Direct</span>
+                </div>
+            </a>
+            <div class="phone-actions">
+                <a href="tel:0774253759" class="call-pill" title="Appeler">
+                    <i class="fa-solid fa-phone-volume"></i> Appeler
+                </a>
+                <a href="https://wa.me/213774253759" target="_blank" rel="noopener noreferrer" class="wa-pill" title="WhatsApp">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </a>
+                <button class="copy-btn" onclick="copyText('0774253759', 'Numéro copié')" title="Copier le numéro">
+                    <i class="fa-regular fa-copy"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="phone-card">
+            <a href="tel:0550288608" class="phone-main">
+                <div class="link-icon">
+                    <i class="fa-solid fa-phone"></i>
+                </div>
+                <div class="link-info">
+                    <span class="link-title">0550288608</span>
+                    <span class="link-desc">Appel & WhatsApp Direct</span>
+                </div>
+            </a>
+            <div class="phone-actions">
+                <a href="tel:0550288608" class="call-pill" title="Appeler">
+                    <i class="fa-solid fa-phone-volume"></i> Appeler
+                </a>
+                <a href="https://wa.me/213550288608" target="_blank" rel="noopener noreferrer" class="wa-pill" title="WhatsApp">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </a>
+                <button class="copy-btn" onclick="copyText('0550288608', 'Numéro copié')" title="Copier le numéro">
+                    <i class="fa-regular fa-copy"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="section-label">E-mail, Adresse & Réseaux Sociaux</div>
+
+        <div class="phone-card">
+            <a href="mailto:adcarraro35@gmail.com" class="phone-main">
+                <div class="link-icon">
+                    <i class="fa-solid fa-envelope"></i>
+                </div>
+                <div class="link-info">
+                    <span class="link-title">adcarraro35@gmail.com</span>
+                    <span class="link-desc">Envoyer un e-mail / Devis</span>
+                </div>
+            </a>
+            <div class="phone-actions">
+                <button class="copy-btn" onclick="copyText('adcarraro35@gmail.com', 'E-mail copié')" title="Copier l'e-mail">
+                    <i class="fa-regular fa-copy"></i>
+                </button>
+            </div>
+        </div>
+
+        <a href="https://maps.app.goo.gl/jmEc9dbikAuZAMPK8?g_st=aw" target="_blank" rel="noopener noreferrer" class="link-item">
+            <div class="link-icon">
+                <i class="fa-solid fa-location-dot"></i>
+            </div>
+            <div class="link-info">
+                <span class="link-title">الشارع التجاري، أولاد موسى بومرداس</span>
+                <span class="link-desc">Ouvrir l'itinéraire sur Google Maps</span>
+            </div>
+            <i class="fa-solid fa-chevron-right link-arrow"></i>
+        </a>
+
+        <a href="https://www.instagram.com/alrayane_engins?gwpx=d2s2dHYzbjZteDV1" target="_blank" rel="noopener noreferrer" class="link-item">
+            <div class="link-icon">
+                <i class="fa-brands fa-instagram"></i>
+            </div>
+            <div class="link-info">
+                <span class="link-title">Instagram (@alrayane_engins)</span>
+                <span class="link-desc">Photos et engins en service</span>
+            </div>
+            <i class="fa-solid fa-chevron-right link-arrow"></i>
+        </a>
+
+        <a href="https://www.facebook.com/share/1A6hhywEcU/" target="_blank" rel="noopener noreferrer" class="link-item">
+            <div class="link-icon">
+                <i class="fa-brands fa-facebook-f"></i>
+            </div>
+            <div class="link-info">
+                <span class="link-title">Facebook Officiel</span>
+                <span class="link-desc">Suivez nos arrivages et actualités</span>
+            </div>
+            <i class="fa-solid fa-chevron-right link-arrow"></i>
+        </a>
+
+        <a href="https://www.tiktok.com/@adcarraro" target="_blank" rel="noopener noreferrer" class="link-item">
+            <div class="link-icon">
+                <i class="fa-brands fa-tiktok"></i>
+            </div>
+            <div class="link-info">
+                <span class="link-title">TikTok (@adcarraro)</span>
+                <span class="link-desc">Découvrez nos pièces en vidéo</span>
+            </div>
+            <i class="fa-solid fa-chevron-right link-arrow"></i>
+        </a>
+    </div>
+
+    <div class="footer">
+        &copy; 2026 <span>AD CARRARO</span> — أولاد موسى، بومرداس.
+    </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+    const PHONE_1 = "+213774253759";
+    const PHONE_2 = "+213550288608";
+    const EMAIL = "adcarraro35@gmail.com";
+
+    function showToast(message) {
+        const toast = document.getElementById('toast');
+        toast.textContent = message;
+        toast.classList.add('show');
+        setTimeout(() => {
+            toast.classList.remove('show');
+        }, 3200);
+    }
+
+    function copyText(value, label) {
+        navigator.clipboard.writeText(value).then(() => {
+            showToast(`✓ ${label} : ${value}`);
+        }).catch(() => {
+            showToast("Impossible de copier.");
+        });
+    }
+
+    function downloadVCard() {
+        const vcardData = [
+            "BEGIN:VCARD",
+            "VERSION:3.0",
+            "N:CARRARO;AD;;;",
+            "FN:AD CARRARO",
+            "ORG:AD CARRARO",
+            "TITLE:Pièces de Rechange Carraro - Axles & Transmissions pour Machines de TP",
+            `TEL;TYPE=CELL,VOICE:${PHONE_1}`,
+            `TEL;TYPE=CELL,VOICE:${PHONE_2}`,
+            `EMAIL;TYPE=WORK,INTERNET:${EMAIL}`,
+            "ADR;TYPE=WORK:;;الشارع التجاري، أولاد موسى;بومرداس;;;Algérie",
+            "URL;TYPE=Location:https://maps.app.goo.gl/jmEc9dbikAuZAMPK8?g_st=aw",
+            "URL;TYPE=Instagram:https://www.instagram.com/alrayane_engins?gwpx=d2s2dHYzbjZteDV1",
+            "URL;TYPE=Facebook:https://www.facebook.com/share/1A6hhywEcU/",
+            "URL;TYPE=TikTok:https://www.tiktok.com/@adcarraro",
+            "NOTE:الشارع التجاري، أولاد موسى بومرداس - Axles (Essieux), Transmissions (Boîtes), Pièces d'origine Carraro.",
+            "END:VCARD"
+        ].join("\n");
+
+        const blob = new Blob([vcardData], { type: "text/vcard;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+        link.href = url;
+        link.setAttribute("download", "AD_CARRARO.vcf");
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+
+        showToast("✓ Contact AD CARRARO téléchargé !");
+    }
+
+    async function savePage() {
+        const pageData = {
+            title: "AD CARRARO - Pièces de Rechange TP",
+            text: "AD CARRARO : Pièces de rechange Carraro, Axles & Transmissions pour machines de TP - أولاد موسى، بومرداس.",
+            url: window.location.href
+        };
+
+        if (navigator.share) {
+            try {
+                await navigator.share(pageData);
+                showToast("✓ Page partagée / enregistrée !");
+            } catch (err) {
+                console.log("Annulé");
+            }
+        } else {
+            navigator.clipboard.writeText(window.location.href).then(() => {
+                showToast("✓ Lien copié ! Appuyez sur Ctrl+D (ou ★) pour sauvegarder.");
+            }).catch(() => {
+                showToast("Appuyez sur Ctrl+D pour ajouter aux favoris.");
+            });
+        }
+    }
+</script>
+
+</body>
+</html>
